@@ -58,8 +58,9 @@ export async function POST(request: NextRequest) {
     // Generate summary using Claude Haiku
     const anthropic = new Anthropic();
     const response = await anthropic.messages.create({
-      model: 'claude-3-5-haiku-latest',
-      max_tokens: 300,
+      model: 'claude-haiku-5-5',
+      max_tokens: 4000,
+      output_config: { effort: 'low' },
       system: `You are summarizing a conversation between a user and Pace, an AI companion helping them through emotional recovery after a breakup.
 
 Respond with a JSON object containing:
@@ -82,9 +83,8 @@ Only respond with valid JSON, no other text.`,
     });
 
     // Parse the response
-    const responseText = response.content[0].type === 'text'
-      ? response.content[0].text
-      : '';
+    const textBlock = response.content.find((b) => b.type === 'text');
+    const responseText = textBlock?.type === 'text' ? textBlock.text : '';
 
     let summary = '';
     let keyTopics: string[] = [];

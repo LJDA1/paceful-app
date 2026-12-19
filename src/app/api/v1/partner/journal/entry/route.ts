@@ -104,8 +104,9 @@ async function generateAIReflection(
           'anthropic-version': '2023-06-01',
         },
         body: JSON.stringify({
-          model: 'claude-3-haiku-20240307',
-          max_tokens: 150,
+          model: 'claude-haiku-5-5',
+          max_tokens: 2000,
+          output_config: { effort: 'low' },
           messages: [
             {
               role: 'user',
@@ -122,7 +123,7 @@ Respond with just the reflection, no preamble.`,
 
       if (response.ok) {
         const data = await response.json();
-        const aiResponse = data.content?.[0]?.text;
+        const aiResponse = data.content?.find((b: { type: string; text?: string }) => b.type === 'text')?.text;
         if (aiResponse) {
           return aiResponse.trim();
         }

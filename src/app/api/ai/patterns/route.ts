@@ -213,8 +213,9 @@ Identify patterns, recovery velocity, and predicted trajectory.`;
 
   // Call Claude Sonnet for deeper analysis
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5-20250929',
-    max_tokens: 1500,
+    model: 'claude-sonnet-5-5',
+    max_tokens: 8000,
+    output_config: { effort: 'low' },
     system: INDIVIDUAL_SYSTEM_PROMPT,
     messages: [{ role: 'user', content: userPrompt }],
   });
@@ -399,8 +400,9 @@ Identify cross-user patterns that reveal what helps or hinders recovery.`;
 
   // Call Claude Sonnet
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5-20250929',
-    max_tokens: 1500,
+    model: 'claude-sonnet-5-5',
+    max_tokens: 8000,
+    output_config: { effort: 'low' },
     system: AGGREGATE_SYSTEM_PROMPT,
     messages: [{ role: 'user', content: userPrompt }],
   });

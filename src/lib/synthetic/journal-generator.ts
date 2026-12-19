@@ -237,14 +237,14 @@ export async function generateJournalEntries(
 
     try {
       const response = await client.messages.create({
-        model: 'claude-3-5-haiku-latest',
-        max_tokens: 2000,
+        model: 'claude-haiku-5-5',
+        max_tokens: 8000,
+        output_config: { effort: 'low' },
         messages: [{ role: 'user', content: prompt }],
       });
 
-      const responseText = response.content[0].type === 'text'
-        ? response.content[0].text
-        : '';
+      const textBlock = response.content.find((b) => b.type === 'text');
+      const responseText = textBlock?.type === 'text' ? textBlock.text : '';
 
       // Parse JSON response
       const parsed = JSON.parse(responseText);

@@ -92,8 +92,9 @@ For signals not detected, set confidence to null and evidence to null.`;
   const truncatedText = text.length > 8000 ? text.substring(0, 8000) + '...[truncated]' : text;
 
   const message = await anthropic.messages.create({
-    model: 'claude-sonnet-4-20250514',
-    max_tokens: 2048,
+    model: process.env.ERS_MODEL ?? 'claude-sonnet-5-5',
+    max_tokens: 8000,
+    output_config: { effort: 'low' },
     system: systemPrompt,
     messages: [
       {

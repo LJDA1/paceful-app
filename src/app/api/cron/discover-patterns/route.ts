@@ -129,8 +129,9 @@ async function analyzeIndividualUser(
   }));
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5-20250929',
-    max_tokens: 1200,
+    model: 'claude-sonnet-5-5',
+    max_tokens: 8000,
+    output_config: { effort: 'low' },
     system: `You are analyzing a user's recovery trajectory. Identify 1-5 meaningful patterns. Respond with ONLY JSON:
 {
   "patterns": [
@@ -231,8 +232,9 @@ async function analyzeAggregate(
   stats.avgExercise = eCount > 0 ? eSum / eCount : 0;
 
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-4-5-20250929',
-    max_tokens: 1200,
+    model: 'claude-sonnet-5-5',
+    max_tokens: 8000,
+    output_config: { effort: 'low' },
     system: `Analyze aggregate recovery statistics across users. Identify cross-user patterns. Respond with ONLY JSON:
 {
   "patterns": [

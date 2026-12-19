@@ -203,10 +203,11 @@ async function analyzeTextWithClaude(text: string, sourceType: SourceType, tone:
   // Truncate text to reasonable length (8k chars ~ 2k tokens)
   const truncatedText = text.length > 8000 ? text.substring(0, 8000) + '...[truncated]' : text;
 
-  const model = process.env.ERS_MODEL ?? 'claude-sonnet-4-20250514';
+  const model = process.env.ERS_MODEL ?? 'claude-sonnet-5-5';
   const message = await anthropic.messages.create({
     model,
-    max_tokens: 1200,
+    max_tokens: 8000,
+    output_config: { effort: 'low' },
     system: buildAnalysisPrompt(tone),
     messages: [
       {
